@@ -1,0 +1,34 @@
+export function heartbeatLoop(
+  backendUrl: string,
+  workerId: string,
+  authToken: string,
+  projectId: string,
+  getActiveJobs: () => number
+): () => void {
+  const intervalMs = 5000;
+  const interval = setInterval(async () => {
+    const activeJobs = getActiveJobs();
+    try {
+      const response = await fetch(
+        `${backendUrl}/api/workers/${encodeURIComponent(workerId)}/heartbeat`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${authToken}`,
+            'X-Project-Id': projectId,
+          },
+          body: JSON.stringify({ activeJobs }),
+        }
+      );
+
+      if (!response.ok) {
+        console.warn(`Heartbeat failed with status ${response.status}`);
+      }
+    } catch (error) {
+      console.warn(`Heartbeat request failed: ${error}`);
+    }
+  }, intervalMs);
+
+  return () => clearInterval(interval);
+}

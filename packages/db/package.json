@@ -1,0 +1,25 @@
+{
+  "name": "@scheduler/db",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'no-op: db schema is managed via prisma generate'",
+    "migrate": "prisma migrate deploy",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:reset": "prisma migrate reset",
+    "seed": "ts-node prisma/seed.ts",
+    "studio": "prisma studio",
+    "generate": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.7.0",
+    "bcrypt": "^5.1.1",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/pg": "^8.10.9",
+    "prisma": "^5.7.0",
+    "ts-node": "^10.9.2"
+  }
+}

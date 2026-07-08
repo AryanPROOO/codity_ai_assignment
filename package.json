@@ -1,0 +1,35 @@
+{
+  "name": "scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:worker\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace=@scheduler/backend",
+    "dev:worker": "npm run dev --workspace=@scheduler/worker",
+    "dev:frontend": "npm run dev --workspace=@scheduler/frontend",
+    "build": "npm run build --workspaces",
+    "db:migrate": "npm run migrate --workspace=@scheduler/db",
+    "db:seed": "npm run seed --workspace=@scheduler/db",
+    "test": "npm run test --workspaces",
+    "lint": "eslint packages/*/src apps/*/src",
+    "typecheck": "tsc --build"
+  },
+  "devDependencies": {
+    "@fastify/rate-limit": "^9.1.0",
+    "@types/node": "^20.10.0",
+    "@types/supertest": "^7.2.0",
+    "@typescript-eslint/eslint-plugin": "^8.63.0",
+    "@typescript-eslint/parser": "^8.63.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.55.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "prettier": "^3.9.4",
+    "typescript": "^5.3.3",
+    "vitest": "^1.6.0"
+  }
+}
