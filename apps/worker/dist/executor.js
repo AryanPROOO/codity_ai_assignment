@@ -75,7 +75,12 @@ export async function completeJob(prisma, projectId, jobId, status, workerId, re
             const startedAt = job.startedAt?.getTime() || Date.now();
             await tx.jobExecution.updateMany({
                 where: { jobId, workerId, status: { not: 'completed' } },
-                data: { status: 'completed', result: result ?? {}, finishedAt: new Date(), durationMs: Date.now() - startedAt },
+                data: {
+                    status: 'completed',
+                    result: result ?? {},
+                    finishedAt: new Date(),
+                    durationMs: Date.now() - startedAt,
+                },
             });
         }
         else {
@@ -159,7 +164,9 @@ export async function claimAndRun(prisma, projectId, queueIds, workerId, workerH
             const sleepMs = complexity === 'high' ? 2000 : complexity === 'low' ? 500 : 1000;
             logger.info({ jobId: job.id, queueId, complexity }, 'Executing job');
             await sleep(sleepMs);
-            await completeJob(prisma, projectId, job.id, 'completed', workerId, { executedAt: new Date().toISOString() });
+            await completeJob(prisma, projectId, job.id, 'completed', workerId, {
+                executedAt: new Date().toISOString(),
+            });
             logger.info({ jobId: job.id }, 'Job completed');
         }
         catch (error) {

@@ -18,7 +18,9 @@ async function dlqRoutes(app) {
     app.post('/dlq/:entryId/retry', { preHandler: [auth_js_1.requireAuth] }, async (req, reply) => {
         const projectId = (0, auth_js_1.getProjectId)(req, reply);
         const entryId = req.params.entryId;
-        const entry = await prisma.deadLetterQueueEntry.findFirst({ where: { id: entryId, projectId } });
+        const entry = await prisma.deadLetterQueueEntry.findFirst({
+            where: { id: entryId, projectId },
+        });
         if (!entry)
             return reply.status(404).send({ error: 'DLQ entry not found', code: 'NOT_FOUND' });
         await prisma.deadLetterQueueEntry.delete({ where: { id: entryId } });

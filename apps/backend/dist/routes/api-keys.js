@@ -14,7 +14,14 @@ async function apiKeyRoutes(app) {
         const projectId = (0, auth_js_1.getProjectId)(req, reply);
         const keys = await prisma.projectApiKey.findMany({
             where: { projectId },
-            select: { id: true, prefix: true, name: true, lastUsedAt: true, expiresAt: true, createdAt: true },
+            select: {
+                id: true,
+                prefix: true,
+                name: true,
+                lastUsedAt: true,
+                expiresAt: true,
+                createdAt: true,
+            },
         });
         return keys;
     });

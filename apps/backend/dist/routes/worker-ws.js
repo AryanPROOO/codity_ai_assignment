@@ -14,7 +14,9 @@ async function workerWsRoutes(app) {
                 try {
                     ws.send(payload);
                 }
-                catch { /* ignore */ }
+                catch {
+                    /* ignore */
+                }
             }
         }
     };
@@ -43,7 +45,9 @@ async function workerWsRoutes(app) {
                     broadcast({ type: 'worker_heartbeat', data });
                 }
             }
-            catch { /* ignore malformed messages */ }
+            catch {
+                /* ignore malformed messages */
+            }
         });
         ws.on('close', () => {
             clients.delete(ws);

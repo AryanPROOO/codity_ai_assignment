@@ -31,7 +31,9 @@ async function projectRoutes(app) {
             where: { userId: user.sub, orgId: orgId || undefined },
         });
         if (!memberships && !orgId)
-            return reply.status(400).send({ error: 'orgId required for new project', code: 'BAD_REQUEST' });
+            return reply
+                .status(400)
+                .send({ error: 'orgId required for new project', code: 'BAD_REQUEST' });
         const targetOrgId = orgId || memberships.orgId;
         const org = await prisma.organization.findUnique({ where: { id: targetOrgId } });
         if (!org)

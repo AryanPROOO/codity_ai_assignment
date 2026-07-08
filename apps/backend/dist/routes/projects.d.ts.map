@@ -1,1 +1,1 @@
-{"version":3,"file":"projects.d.ts","sourceRoot":"","sources":["../../src/routes/projects.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,eAAe,EAAgB,MAAM,SAAS,CAAA;AAMvD,wBAA8B,aAAa,CAAC,GAAG,EAAE,eAAe,iBAyD/D"}
+{"version":3,"file":"projects.d.ts","sourceRoot":"","sources":["../../src/routes/projects.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,eAAe,EAAgB,MAAM,SAAS,CAAC;AAMxD,wBAA8B,aAAa,CAAC,GAAG,EAAE,eAAe,iBA6D/D"}

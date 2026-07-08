@@ -95,7 +95,10 @@ async function startSchedulerTick(app) {
             });
             for (const job of staleClaimed) {
                 try {
-                    await prisma.job.update({ where: { id: job.id }, data: { status: 'QUEUED', claimedAt: null } });
+                    await prisma.job.update({
+                        where: { id: job.id },
+                        data: { status: 'QUEUED', claimedAt: null },
+                    });
                     await prisma.jobLog.create({
                         data: { jobId: job.id, level: 'warn', message: 'Claim timeout — re-queued stale job' },
                     });
@@ -123,7 +126,7 @@ async function stopSchedulerTick() {
         tickInterval = null;
     }
 }
-function computeNextCron(cronExpr, after, timezone) {
+function computeNextCron(cronExpr, after, _timezone) {
     const next = new Date(after);
     next.setMinutes(next.getMinutes() + 1);
     next.setSeconds(0, 0);

@@ -31,14 +31,18 @@ async function membershipRoutes(app) {
             where: { userId: user.sub, orgId: data.orgId, role: { in: ['OWNER', 'ADMIN'] } },
         });
         if (!senderMembership) {
-            return reply.status(403).send({ error: 'Must be OWNER or ADMIN to invite', code: 'FORBIDDEN' });
+            return reply
+                .status(403)
+                .send({ error: 'Must be OWNER or ADMIN to invite', code: 'FORBIDDEN' });
         }
         if (data.projectId) {
             const projectMembership = await prisma.membership.findFirst({
                 where: { userId: user.sub, projectId: data.projectId, role: { in: ['OWNER', 'ADMIN'] } },
             });
             if (!projectMembership) {
-                return reply.status(403).send({ error: 'Must be OWNER or ADMIN in project to invite', code: 'FORBIDDEN' });
+                return reply
+                    .status(403)
+                    .send({ error: 'Must be OWNER or ADMIN in project to invite', code: 'FORBIDDEN' });
             }
         }
         const targetUser = await prisma.user.findUnique({ where: { email: data.email } });

@@ -63,7 +63,9 @@ async function authRoutes(app) {
             },
         });
         const token = app.jwt.sign({ sub: user.id, email: user.email });
-        return reply.status(201).send({ token, user: { id: user.id, email: user.email, name: user.name } });
+        return reply
+            .status(201)
+            .send({ token, user: { id: user.id, email: user.email, name: user.name } });
     });
     app.post('/login', async (req, reply) => {
         const data = LoginSchema.parse(req.body);
@@ -74,11 +76,20 @@ async function authRoutes(app) {
         if (!valid)
             return reply.status(401).send({ error: 'Invalid credentials', code: 'INVALID_CREDENTIALS' });
         const token = app.jwt.sign({ sub: user.id, email: user.email });
-        return reply.status(200).send({ token, user: { id: user.id, email: user.email, name: user.name } });
+        return reply
+            .status(200)
+            .send({ token, user: { id: user.id, email: user.email, name: user.name } });
     });
-    app.get('/me', { preHandler: async (req) => { await req.jwtVerify(); } }, async (req, reply) => {
+    app.get('/me', {
+        preHandler: async (req) => {
+            await req.jwtVerify();
+        },
+    }, async (req, reply) => {
         const { sub } = req.user;
-        const user = await prisma.user.findUnique({ where: { id: sub }, select: { id: true, email: true, name: true, createdAt: true } });
+        const user = await prisma.user.findUnique({
+            where: { id: sub },
+            select: { id: true, email: true, name: true, createdAt: true },
+        });
         if (!user)
             return reply.status(404).send({ error: 'Not found', code: 'NOT_FOUND' });
         return reply.status(200).send(user);

@@ -103,7 +103,9 @@ async function jobRoutes(app) {
         const { status, queueId, type, limit = 50, cursor } = req.query;
         let projectId = req.projectId;
         if (!projectId) {
-            const memberships = await prisma.membership.findMany({ where: { userId: user.sub, projectId: { not: null } } });
+            const memberships = await prisma.membership.findMany({
+                where: { userId: user.sub, projectId: { not: null } },
+            });
             if (memberships.length === 0)
                 return [];
             projectId = memberships[0].projectId || memberships[0].projectId;
@@ -152,7 +154,9 @@ async function jobRoutes(app) {
             return reply.status(400).send({ error: 'queueName is required', code: 'BAD_REQUEST' });
         let projectId = req.projectId;
         if (!projectId) {
-            const memberships = await prisma.membership.findMany({ where: { userId: user.sub, projectId: { not: null } } });
+            const memberships = await prisma.membership.findMany({
+                where: { userId: user.sub, projectId: { not: null } },
+            });
             if (memberships.length === 0)
                 return reply.status(403).send({ error: 'No project membership found', code: 'FORBIDDEN' });
             projectId = memberships[0].projectId;
@@ -186,11 +190,16 @@ async function jobRoutes(app) {
     });
     app.delete('/jobs/:jobId', { preHandler: [auth_js_1.requireAuth] }, async (req, reply) => {
         const jobId = req.params.jobId;
-        const job = await prisma.job.findUnique({ where: { id: jobId }, select: { status: true, projectId: true } });
+        const job = await prisma.job.findUnique({
+            where: { id: jobId },
+            select: { status: true, projectId: true },
+        });
         if (!job)
             return reply.status(404).send({ error: 'Job not found', code: 'NOT_FOUND' });
         if (!['QUEUED', 'CLAIMED', 'SCHEDULED'].includes(job.status)) {
-            return reply.status(409).send({ error: 'Job cannot be deleted in its current state', code: 'CONFLICT' });
+            return reply
+                .status(409)
+                .send({ error: 'Job cannot be deleted in its current state', code: 'CONFLICT' });
         }
         await prisma.job.delete({ where: { id: jobId } });
         return reply.status(204).send();
@@ -202,7 +211,9 @@ async function jobRoutes(app) {
         if (!job)
             return reply.status(404).send({ error: 'Job not found', code: 'NOT_FOUND' });
         if (!['FAILED', 'CANCELLED'].includes(job.status)) {
-            return reply.status(409).send({ error: 'Job can only be retried from FAILED/CANCELLED state', code: 'CONFLICT' });
+            return reply
+                .status(409)
+                .send({ error: 'Job can only be retried from FAILED/CANCELLED state', code: 'CONFLICT' });
         }
         const dlq = await prisma.deadLetterQueueEntry.findUnique({ where: { jobId } });
         if (dlq)

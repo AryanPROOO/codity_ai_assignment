@@ -25,7 +25,9 @@ async function queueRoutes(app) {
         const queues = (await prisma.queue.findMany({
             where: { projectId: { in: projectIds } },
             include: {
-                _count: { select: { jobs: { where: { status: { in: ['QUEUED', 'CLAIMED', 'RUNNING'] } } } } },
+                _count: {
+                    select: { jobs: { where: { status: { in: ['QUEUED', 'CLAIMED', 'RUNNING'] } } } },
+                },
             },
             orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
         }));
@@ -39,7 +41,9 @@ async function queueRoutes(app) {
         const pid = (0, auth_js_1.getProjectId)(req, reply, undefined, { required: false });
         let projectId = pid;
         if (!projectId) {
-            const memberships = await prisma.membership.findMany({ where: { userId: user.sub, projectId: { not: null } } });
+            const memberships = await prisma.membership.findMany({
+                where: { userId: user.sub, projectId: { not: null } },
+            });
             if (memberships.length === 0)
                 return reply.status(403).send({ error: 'No project membership found', code: 'FORBIDDEN' });
             projectId = memberships[0].projectId;

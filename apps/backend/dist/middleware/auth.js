@@ -35,7 +35,6 @@ function getProjectId(req, reply, params, options) {
         }
         return undefined;
     }
-    ;
     req.projectId = pid;
     return pid;
 }

@@ -15,7 +15,10 @@ function parseEnv() {
     if (!queueIdsStr) {
         throw new Error('QUEUE_IDS is required');
     }
-    const queueIds = queueIdsStr.split(',').map((q) => q.trim()).filter(Boolean);
+    const queueIds = queueIdsStr
+        .split(',')
+        .map((q) => q.trim())
+        .filter(Boolean);
     if (queueIds.length === 0) {
         throw new Error('QUEUE_IDS must contain at least one queue ID');
     }
@@ -62,7 +65,7 @@ async function registerWorker(config) {
         const text = await response.text().catch(() => 'Unknown error');
         throw new Error(`Worker registration failed (${response.status}): ${text}`);
     }
-    const worker = await response.json();
+    const worker = (await response.json());
     logger.info({ workerId: worker.id }, 'Worker registered successfully');
     return worker.id;
 }

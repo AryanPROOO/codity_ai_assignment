@@ -19,11 +19,21 @@ exports.CreateJobSchema = zod_1.z.object({
     scheduledAt: zod_1.z.coerce.date().optional(),
     runAfterAt: zod_1.z.coerce.date().optional(),
     cronExpr: zod_1.z.string().optional(),
-    batchJobs: zod_1.z.array(zod_1.z.object({
+    batchJobs: zod_1.z
+        .array(zod_1.z.object({
         payload: zod_1.z.record(zod_1.z.any()).default({}),
         priority: zod_1.z.number().int().min(0).optional(),
-    })).optional(),
+    }))
+        .optional(),
 });
-exports.JOB_STATUSES = ['QUEUED', 'SCHEDULED', 'CLAIMED', 'RUNNING', 'COMPLETED', 'FAILED', 'CANCELLED'];
+exports.JOB_STATUSES = [
+    'QUEUED',
+    'SCHEDULED',
+    'CLAIMED',
+    'RUNNING',
+    'COMPLETED',
+    'FAILED',
+    'CANCELLED',
+];
 exports.RETRY_STRATEGIES = ['FIXED', 'LINEAR', 'EXPONENTIAL'];
 exports.JOB_TYPES = ['IMMEDIATE', 'DELAYED', 'SCHEDULED', 'CRON', 'BATCH'];

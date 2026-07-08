@@ -55,11 +55,16 @@ const dlq_js_1 = __importDefault(require("./routes/dlq.js"));
 dotenv_1.default.config({ path: '.env' });
 const PORT = Number(process.env.PORT) || 4000;
 async function buildApp() {
-    const app = (await Promise.resolve().then(() => __importStar(require('fastify')))).default({ logger: { level: 'info', transport: { target: 'pino-pretty' } } });
+    const app = (await Promise.resolve().then(() => __importStar(require('fastify')))).default({
+        logger: { level: 'info', transport: { target: 'pino-pretty' } },
+    });
     const prisma = new client_1.PrismaClient();
     await app.register(cors_1.default, { origin: true });
     await app.register(rate_limit_1.default, { global: true, max: 200, timeWindow: '1 minute' });
-    await app.register(jwt_1.default, { secret: process.env.JWT_SECRET || 'dev-secret-change-me', sign: { expiresIn: '7d' } });
+    await app.register(jwt_1.default, {
+        secret: process.env.JWT_SECRET || 'dev-secret-change-me',
+        sign: { expiresIn: '7d' },
+    });
     app.decorate('prisma', prisma);
     app.addHook('onReady', async () => {
         app.log.info('Server ready');
@@ -93,7 +98,9 @@ async function buildApp() {
     await (0, scheduler_1.startSchedulerTick)(app);
     return app;
 }
-buildApp().then((app) => app.listen({ port: PORT })).catch((err) => {
+buildApp()
+    .then((app) => app.listen({ port: PORT }))
+    .catch((err) => {
     console.error(err);
     process.exit(1);
 });

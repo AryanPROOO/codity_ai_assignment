@@ -5,9 +5,9 @@ const vitest_1 = require("vitest");
     (0, vitest_1.it)('fallback math on retry delay logic', () => {
         const base = 1000;
         const maxBackoff = 60000;
-        const fixed = (attempt) => base;
-        const linear = (attempt) => Math.min(base * attempt, maxBackoff);
-        const exponential = (attempt) => Math.min(base * Math.pow(2, attempt - 1), maxBackoff);
+        const fixed = (_attempt) => base;
+        const linear = (_attempt) => Math.min(base * _attempt, maxBackoff);
+        const exponential = (_attempt) => Math.min(base * Math.pow(2, _attempt - 1), maxBackoff);
         (0, vitest_1.expect)(fixed(0)).toBe(1000);
         (0, vitest_1.expect)(linear(1)).toBe(1000);
         (0, vitest_1.expect)(linear(5)).toBe(5000);
