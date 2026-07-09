@@ -1,5 +1,5 @@
 import { FastifyInstance, FastifyReply } from 'fastify';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, Membership } from '@prisma/client';
 import { requireAuth, getAuthUser, getProjectId } from '../middleware/auth.js';
 import { z } from 'zod';
 
@@ -22,7 +22,7 @@ export default async function queueRoutes(app: FastifyInstance) {
     const memberships = await prisma.membership.findMany({
       where: { userId: user.sub, projectId: { not: null } },
     });
-    const projectIds = memberships.map((m) => m.projectId).filter(Boolean) as string[];
+    const projectIds = memberships.map((m: Membership) => m.projectId).filter(Boolean) as string[];
 
     const queues = (await prisma.queue.findMany({
       where: { projectId: { in: projectIds } },

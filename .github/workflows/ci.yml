@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npx prisma generate --schema=packages/db/prisma/schema.prisma
       - run: npm run lint
       - run: npm run typecheck
 
@@ -37,6 +38,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npx prisma generate --schema=packages/db/prisma/schema.prisma
       - run: npm run db:seed
         env:
           DATABASE_URL: postgresql://scheduler:scheduler@localhost:5432/scheduler
@@ -56,4 +58,5 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npx prisma generate --schema=packages/db/prisma/schema.prisma
       - run: npm run build

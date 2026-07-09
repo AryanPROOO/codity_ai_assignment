@@ -1,3 +1,0 @@
-import { FastifyInstance } from 'fastify';
-export default function projectRoutes(app: FastifyInstance): Promise<void>;
-//# sourceMappingURL=projects.d.ts.map

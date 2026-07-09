@@ -14,7 +14,7 @@ export default async function projectRoutes(app: FastifyInstance) {
         org: true,
       },
     });
-    return memberships.map((m) => ({
+    return memberships.map((m: any) => ({
       id: m.project!.id,
       name: m.project!.name,
       slug: m.project!.slug,
